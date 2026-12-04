@@ -3,8 +3,11 @@ email: ${INFOBLOX_EMAIL}
 password: ${INFOBLOX_PASSWORD}
 sandbox_id_file: sandbox_id.txt
 
+# Disabled on purpose: the initial deploy creates a DNS-only service in a single
+# API call. DFP (with the default security policy) is added alongside DNS by
+# update_uddi_tunnel_final.py when the access location is rebuilt.
 security:
-  enable: true
+  enable: false
   policy_name: Default Global Policy
 
 vpn_payload:
